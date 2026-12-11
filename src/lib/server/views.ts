@@ -155,6 +155,17 @@ export async function hasPublishManifest(projectDir: string): Promise<boolean> {
   return !!(await fs.lstat(publishManifestPath(projectDir)).catch(() => undefined))
 }
 
+/** App-origin path of a project's view. */
+export function viewPath(userName: string, projectName: string, viewId: string) {
+  return `/${userName}/${encodeURIComponent(projectName)}/view/${viewId}`
+}
+
+/** Whether the project declares a usable app view. */
+export async function declaresApp(projectDir: string): Promise<boolean> {
+  const manifest = await detectViews(projectDir)
+  return manifest.type === 'declared' && manifest.views.some(v => v.id === 'app' && !('error' in v))
+}
+
 /** Read the publication manifest and resolve the views it declares.
  *
  * A manifest the owner can fix is reported rather than thrown,
