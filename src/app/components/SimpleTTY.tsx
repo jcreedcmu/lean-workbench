@@ -32,7 +32,7 @@ interface SimpleTTYProps {
  * This state representation only allows the simplest of terminal operations:
  * `\r`, `\n`, and `\b`; moving to a column (`ESC [ G`) and erasing within the line (`ESC [ K`);
  * and bold and the 16 basic foreground colors (`ESC [ … m`).
- * Other escape sequences are recognized and dropped.
+ * Other escape sequences are recognized and ignored.
  *
  * A sequence can be split across chunks of output,
  * so the `running` state holds the part of one received so far.
